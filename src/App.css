@@ -1,0 +1,128 @@
+.app {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px;
+  text-align: left;
+}
+
+.app h1 {
+  margin-bottom: 8px;
+}
+
+.app > p {
+  color: #64748b;
+  margin-bottom: 32px;
+}
+
+.dataset-section h2 {
+  margin: 24px 0 12px;
+}
+
+.dataset-section h3 {
+  color: #16a34a;
+  margin-bottom: 8px;
+}
+
+/* Table */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.book-table th,
+.book-table td {
+  border: 1px solid #dbe2ea;
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.book-table th {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.book-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.book-table tbody tr:hover {
+  background: #eff6ff;
+}
+
+.book-table td:first-child,
+.book-table th:first-child {
+  text-align: center;
+  width: 55px;
+}
+
+.table-info {
+  margin: 12px 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+
+/* Algorithm Selector */
+.algorithm-section {
+  margin: 28px 0;
+}
+
+.algorithm-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.algorithm-controls select {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  min-width: 180px;
+}
+
+.algorithm-controls button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.algorithm-controls button:hover {
+  background: #1d4ed8;
+}
+
+.algorithm-controls button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Sorting Result */
+.result-section {
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: white;
+}
+
+.result-section p {
+  margin: 8px 0;
+}
