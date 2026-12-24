@@ -131,7 +131,7 @@ VirgoWonAlkhair_SE-49-04_DigitalLibraryBookSorting/
 ## Panduan Instalasi & Cara Menjalankan
 
 * **Teknologi:** React 19, Vite 8, Tailwind CSS 4, Recharts, Papa Parse, Node.js (ESM).
-* **Prasyarat:** Node.js v18+ dan npm.
+* **Prasyarat:** Node.js v20.19+ atau v22.12+, dan npm.
 
 1. **Clone repositori:**
    ```bash
