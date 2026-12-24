@@ -177,7 +177,9 @@ Menampilkan hasil pengurutan ascending (`A–Z`) pada kolom `Category` beserta k
 ## Metodologi Pengujian
 
 Pengujian otomatis dilakukan melalui skrip `src/benchmark/runBenchmark.js` dengan parameter berikut:
-* **Alat ukur waktu:** `performance.now()` dari modul bawaan Node.js `node:perf_hooks`.
+* **Alat ukur waktu:**
+  * **Benchmark CLI (`npm run benchmark`):** menggunakan `performance.now()` dari modul bawaan Node.js (`node:perf_hooks`). Seluruh angka pada tabel dan grafik eksperimen di bawah ini berasal dari benchmark CLI.
+  * **Aplikasi Web (interaktif):** menggunakan **Performance API browser** (`window.performance.now()` di `src/services/sortingStrategy.js`), sehingga waktu eksekusi di browser dapat sedikit berbeda dengan hasil CLI akibat perbedaan lingkungan runtime.
 * **Ruang lingkup pengukuran:** Timer hanya membungkus pemanggilan `sortFunction(books)`. Proses pembacaan CSV serta validasi `validateSortedBooks()` dilakukan **di luar** rentang pengukuran waktu.
 * **Variasi ukuran input (`n`):** **6 ukuran** dalam rentang `100` s.d. `1.000`, yaitu:
   `n = [100, 200, 300, 500, 700, 1000]`
@@ -194,10 +196,10 @@ Pengujian otomatis dilakukan melalui skrip `src/benchmark/runBenchmark.js` denga
 
 ### Ringkasan Kelas Kompleksitas
 
-| Algoritma | Paradigma | Best Case | Average Case | Worst Case | Ruang Tambahan |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Selection Sort** | Iteratif | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $O(1)$ *(di luar salinan input)* |
-| **Quick Sort (3-Way)** | Rekursif (*Divide & Conquer*) | $\Theta(n)$* | $\Theta(n \log n)$ | $O(n^2)$ | $O(\log n)$ rata-rata, $O(n)$ terburuk |
+| Algoritma | Paradigma | Best Case | Average Case | Worst Case | Kompleksitas Ruang |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Selection Sort** | Iteratif | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $O(1)$ algoritma; **$O(n)$** termasuk salinan array (`[...books]`) |
+| **Quick Sort (3-Way)** | Rekursif (*Divide & Conquer*) | $\Theta(n)$* | $\Theta(n \log n)$ | $O(n^2)$ | $O(\log n)$ rata-rata / $O(n)$ terburuk (*stack* rekursi), serta **$O(n)$** untuk salinan array (`[...books]`) |
 
 *\*Pada varian 3-Way Partitioning, input dengan seluruh elemen bernilai sama diselesaikan dalam satu lintasan partisi sehingga menghasilkan kompleksitas linear $\Theta(n)$.*
 
@@ -301,8 +303,9 @@ Seluruh angka di bawah ini diambil langsung dari file `public/data/benchmark-res
 2. **Skalabilitas terhadap Pertumbuhan Data:** Selection Sort selalu memaksa $\frac{n(n-1)}{2}$ perbandingan sehingga pertumbuhan datanya murni kuadratik tanpa peluang optimasi. Sebaliknya, Quick Sort memanfaatkan *3-way partitioning* yang sangat cocok untuk atribut kategorikal dengan duplikasi tinggi.
 3. **Efisiensi Memori & Cache Locality:** Quick Sort memproses subarray secara berurutan pada lokasi memori berdekatan sehingga lebih ramah terhadap cache CPU dibanding beberapa algoritma $O(n \log n)$ lain yang membutuhkan buffer besar.
 
-### Strategi Mitigasi Worst Case Quick Sort
-Agar kasus terburuk $O(n^2)$ pada data terurut (`A–Z` atau `Z–A`) dapat dihindari di lingkungan produksi, beberapa teknik berikut dapat diterapkan:
+### Strategi Mitigasi Worst Case Quick Sort *(Usulan Pengembangan)*
+> **Catatan Implementasi Saat Ini:** Kode `src/algorithms/quickSort.js` pada proyek ini **saat ini menggunakan pivot elemen terakhir (`result[high]`)** untuk mendemonstrasikan perilaku *worst case* secara nyata. Strategi berikut **belum diimplementasikan** dan merupakan **usulan pengembangan** untuk lingkungan produksi:
+
 1. **Randomized Pivot Selection:** Memilih indeks pivot secara acak pada rentang `[low, high]` sehingga pola input tertentu tidak secara konsisten menghasilkan partisi buruk.
 2. **Median-of-Three Pivot:** Memilih nilai tengah dari elemen `low`, `mid`, dan `high` sebagai pivot agar partisi lebih seimbang.
 3. **Introsort (Algoritma Hibrida):** Melacak kedalaman rekursi; apabila melebihi $2 \lfloor \log_2 n \rfloor$, beralih ke **Heap Sort** untuk menjamin batas atas $O(n \log n)$ pada semua kondisi, serta memakai **Insertion Sort** untuk subarray berukuran sangat kecil.
