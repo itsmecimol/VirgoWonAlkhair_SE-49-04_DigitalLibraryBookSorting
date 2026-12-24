@@ -8,6 +8,7 @@
 | **Topik Studi Kasus** | Fitur Urutkan Buku berdasarkan Kategori (Aplikasi Perpustakaan Digital) |
 | **Dataset** | Books Dataset (Kaggle — `elvinrustam/books-dataset`) |
 | **Nama Repositori** | `VirgoWonAlkhair_SE-49-04_DigitalLibraryBookSorting` |
+| **Live Demo** | [virgo-won-alkhair-se-49-04-digital.vercel.app](https://virgo-won-alkhair-se-49-04-digital.vercel.app/) |
 
 Proyek ini disusun untuk memenuhi Tugas Besar mata kuliah **Analisis Kompleksitas Algoritma**. Aplikasi web yang dikembangkan mensimulasikan fitur pengelompokan katalog perpustakaan digital berdasarkan atribut `Category` dari **Books Dataset** (~103.063 baris buku). Fokus utama proyek adalah mengimplementasikan serta membandingkan secara teoritis dan empiris dua algoritma pengurutan buatan sendiri — **Selection Sort (Iteratif)** dan **Quick Sort 3-Way Partitioning (Rekursif)** — yang terintegrasi melalui satu kontrak bersama berbasis **Strategy Pattern**.
 
@@ -42,6 +43,14 @@ Melalui proyek ini, dibangun aplikasi web perpustakaan digital yang sekaligus be
 * **Kolom Kunci Pengurutan:** `Category` (diurutkan menaik / *ascending* A–Z menggunakan perbandingan string *case-insensitive*).
 * **Kolom Pendukung Tampilan:** `Title`, `Authors`, `Publisher`, dan informasi pendukung relevan lainnya pada tabel buku.
 * **Pengambilan Data Uji:** Seluruh skenario pengujian mengambil potongan data asli dari `books.csv` tanpa membuat data acak sintetis dari luar dataset.
+
+### Pengolahan Dataset (*Preprocessing*)
+File `public/data/books.csv` yang digunakan aplikasi telah melalui tahap persiapan data agar konsisten selama pengurutan dan pengujian:
+1. **Sumber Data Awal:** Berasal dari **Books Dataset** di Kaggle (`elvinrustam/books-dataset`).
+2. **Penanganan Nilai Kategori Kosong:** Baris buku yang tidak memiliki nilai `Category` diisi dengan label `"Tidak diketahui"` agar seluruh entri tetap dapat dikelompokkan dan dibandingkan secara seragam.
+3. **Normalisasi Penulisan Kategori:** Format beberapa nilai kategori dirapikan/dinormalisasi untuk menghindari ketidakkonsistenan penulisan saat dibandingkan secara leksikografis.
+4. **Jumlah Data Akhir:** Dataset akhir setelah pengolahan memiliki **103.063 entri buku**.
+5. **Tujuan Preprocessing:** Menjaga konsistensi atribut kunci `Category` sehingga perbandingan performa antara Selection Sort dan Quick Sort berjalan adil dan hasil pengelompokan rapi.
 
 ### Fitur Aplikasi Web
 * **Pemilihan Mode Algoritma:** Pengguna dapat berpindah antara **Selection Sort (Iteratif)** dan **Quick Sort (Rekursif)** secara dinamis.
@@ -190,6 +199,18 @@ Pengujian otomatis dilakukan melalui skrip `src/benchmark/runBenchmark.js` denga
 * **Average Case:** Mengacak potongan `n` buku asli menggunakan *Fisher-Yates Shuffle* sebanyak `RANDOM_SAMPLES = 10` sampel acak berbeda, lalu merata-ratakan hasil pengukuran.
 * **Worst Case (Z–A):** Mengurutkan potongan `n` buku secara menurun (*descending* `Z–A`). Karena pivot Quick Sort berada pada elemen terakhir (`result[high]`), data terurut memicu partisi yang sangat tidak seimbang.
 
+### Mekanisme Pengujian yang Adil
+Agar perbandingan kedua algoritma bersifat objektif dan setara, pengujian menerapkan aturan berikut:
+* **Data Awal Identik:** Pada setiap ukuran input dan skenario, Selection Sort maupun Quick Sort menerima potongan array input yang sama persis.
+* **Aturan Pembanding Seragam:** Keduanya membandingkan kolom `Category` dengan fungsi dan opsi yang sama, yaitu `localeCompare('en', { sensitivity: 'base' })`.
+* **Immutability Input:** Kedua algoritma menyalin input terlebih dahulu (`const result = [...books]`), sehingga eksekusi satu algoritma tidak mengubah urutan data asli yang dipakai oleh algoritma berikutnya.
+* **Isolasi Pengukuran Waktu:** Pembacaan CSV (`Papa.parse`), pembentukan skenario uji, dan validasi hasil tidak ikut masuk dalam rentang waktu pengukuran `performance.now()`.
+
+### Validasi Hasil Pengurutan (`src/benchmark/validateSort.js`)
+Setiap kali pengurutan selesai pada benchmark CLI, fungsi `validateSortedBooks(originalBooks, sortedBooks)` dijalankan di luar pengukuran waktu untuk memastikan kebenaran keluaran melalui dua jenis pemeriksaan:
+1. **Data Integrity:** Memeriksa bahwa jumlah buku tidak berubah (`originalBooks.length === sortedBooks.length`), lalu menggunakan struktur `Map` berbasis referensi objek buku untuk memastikan tidak ada buku yang hilang, bertambah, atau tergantikan selama proses pengurutan.
+2. **Sortedness:** Memeriksa seluruh pasangan elemen berurutan (`i` dan `i + 1`) menggunakan `localeCompare('en', { sensitivity: 'base' })` agar memastikan seluruh kategori telah terurut menaik (*ascending* `A–Z`).
+
 ---
 
 ## Analisis Kompleksitas Teoritis
@@ -286,6 +307,17 @@ Seluruh angka di bawah ini diambil langsung dari file `public/data/benchmark-res
 
 4. **Pengaruh Biaya Operasi `localeCompare`**
    Waktu eksekusi absolut dalam ratusan hingga ribuan milidetik (untuk `n = 1000`) terutama dipengaruhi oleh pemanggilan `String.prototype.localeCompare()` yang relatif berat dibandingkan perbandingan kode karakter biasa (`<` / `>`). Namun karena kedua algoritma menggunakan mekanisme pembandingan yang sama, perbandingan rasio pertumbuhan antara keduanya tetap adil dan valid.
+
+---
+
+## Keterbatasan Pengujian
+
+Beberapa batasan pada eksperimen yang dilakukan perlu diperhatikan saat menafsirkan hasil:
+* **Atribut Tunggal:** Pengujian dan pengurutan hanya berfokus pada atribut `Category`, belum menguji pengurutan multi-kolom (misalnya `Category` lalu `Title`).
+* **Batas Ukuran Input:** Pengujian benchmark CLI dibatasi hingga maksimum `n = 1.000` buku (meskipun dataset memiliki 103.063 entri).
+* **Pengaruh Perangkat & Runtime:** Waktu eksekusi aktual dapat bervariasi antar perangkat karena beban sistem operasi, spesifikasi CPU/RAM, dan optimasi *engine* JavaScript (V8) pada Node.js maupun browser.
+* **Sensitivitas Pivot Quick Sort:** Implementasi Quick Sort saat ini menggunakan pivot elemen terakhir (`result[high]`), sehingga performanya sensitif terhadap pola urutan input (terutama data yang sudah terurut menurun `Z–A`).
+* **Keterikatan Dataset:** Hasil empiris merepresentasikan distribusi kategori pada **Books Dataset** yang digunakan (dengan tingkat duplikasi kategori tertentu), bukan seluruh karakteristik dataset yang mungkin ditemui.
 
 ---
 
