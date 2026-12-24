@@ -1,77 +1,42 @@
-:root {
-  --bg-page: #f4f7fb;
-  --bg-surface: #ffffff;
-  --bg-subtle: #eff4fb;
-  --border-color: #dce4f0;
-  --border-strong: #c4d1e5;
+@import "tailwindcss";
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  --animate-indeterminate: indeterminate 1.3s ease-in-out infinite;
 
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: #e8f0fe;
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
 
-  --accent: #0ea5e9;
-  --success: #059669;
-  --success-soft: #e6f7f1;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-  --warning: #b45309;
-  --warning-soft: #fffbeb;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 20px rgba(37, 99, 235, 0.08);
-
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  color: var(--text-primary);
-  background: var(--bg-page);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  @keyframes indeterminate {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(260%);
+    }
+  }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at top right, rgba(14, 165, 233, 0.09), transparent 40%),
-    radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 36%),
-    var(--bg-page);
-  color: var(--text-primary);
-}
-
-h1,
-h2,
-h3,
-h4,
-p {
-  margin: 0;
-}
-
-button,
-input,
-select {
-  font: inherit;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.25);
-  outline-offset: 2px;
+@layer base {
+  html,
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: #f4f7fb;
+    background-image:
+      radial-gradient(circle at top right, rgba(14, 165, 233, 0.09), transparent 40%),
+      radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 36%);
+    color: #0f172a;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }

@@ -16,21 +16,21 @@ const scenarios = [
     key: 'Best Case',
     title: 'Best Case',
     badge: 'Optimal',
-    badgeClass: 'pill-green',
+    badgeClass: 'bg-emerald-100 text-emerald-700',
     description: 'Pengujian menggunakan buku dengan kategori yang sama.',
   },
   {
     key: 'Average Case',
     title: 'Average Case',
     badge: 'Acak',
-    badgeClass: 'pill-sky',
+    badgeClass: 'bg-sky-100 text-sky-700',
     description: 'Pengujian menggunakan data buku dengan urutan acak (rata-rata 10 sampel).',
   },
   {
     key: 'Worst Case (Z-A)',
     title: 'Worst Case (Z-A)',
     badge: 'Pivot Buruk',
-    badgeClass: 'pill-red',
+    badgeClass: 'bg-red-100 text-red-700',
     description: 'Pengujian menggunakan data buku dengan urutan kategori Z-A.',
   },
 ];
@@ -65,22 +65,32 @@ function prepareChartData(results, scenario) {
   );
 }
 
-function ScenarioChart({ scenario, results }) {
+function ScenarioChart({ scenario, results, fullWidth }) {
   const chartData = prepareChartData(results, scenario.key);
 
   return (
-    <section className="performance-chart-card">
-      <div className="performance-chart-header">
+    <section
+      className={`rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6 ${
+        fullWidth ? 'lg:col-span-2' : ''
+      }`}
+    >
+      <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h3>{scenario.title}</h3>
-          <p>{scenario.description}</p>
+          <h3 className="text-base font-bold text-slate-900 sm:text-lg">
+            {scenario.title}
+          </h3>
+          <p className="mt-1 text-xs text-slate-600 sm:text-sm">
+            {scenario.description}
+          </p>
         </div>
-        <span className={`pill-badge ${scenario.badgeClass}`}>
+        <span
+          className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ${scenario.badgeClass}`}
+        >
           {scenario.badge}
         </span>
       </div>
 
-      <div className="performance-chart-container">
+      <div className="h-[260px] w-full sm:h-[310px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={chartData}
@@ -169,24 +179,44 @@ function BenchmarkTable({ scenario, results }) {
   }
 
   return (
-    <section className="benchmark-table-card">
-      <h3>{scenario.title} — Detail Hasil Pengujian</h3>
+    <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
+      <h3 className="mb-3.5 text-base font-bold text-slate-900">
+        {scenario.title} — Detail Hasil Pengujian
+      </h3>
 
-      <div className="benchmark-table-wrapper">
-        <table className="benchmark-table">
+      <div className="w-full overflow-x-auto rounded-xl border border-slate-200">
+        <table className="w-full min-w-[720px] border-collapse text-center text-sm">
           <thead>
-            <tr>
-              <th rowSpan="2">Ukuran Input</th>
-              <th colSpan="3">Selection Sort</th>
-              <th colSpan="3">Quick Sort</th>
+            <tr className="bg-blue-600 text-white">
+              <th rowSpan="2" className="border border-blue-500 px-3 py-2.5 font-bold">
+                Ukuran Input
+              </th>
+              <th colSpan="3" className="border border-blue-500 px-3 py-2.5 font-bold">
+                Selection Sort
+              </th>
+              <th colSpan="3" className="border border-blue-500 px-3 py-2.5 font-bold">
+                Quick Sort
+              </th>
             </tr>
-            <tr>
-              <th>Waktu (ms)</th>
-              <th>Perbandingan</th>
-              <th>Validasi</th>
-              <th>Waktu (ms)</th>
-              <th>Perbandingan</th>
-              <th>Validasi</th>
+            <tr className="bg-blue-500 text-xs text-white">
+              <th className="border border-blue-400 px-2.5 py-2 font-semibold">
+                Waktu (ms)
+              </th>
+              <th className="border border-blue-400 px-2.5 py-2 font-semibold">
+                Perbandingan
+              </th>
+              <th className="border border-blue-400 px-2.5 py-2 font-semibold">
+                Validasi
+              </th>
+              <th className="border border-blue-400 px-2.5 py-2 font-semibold">
+                Waktu (ms)
+              </th>
+              <th className="border border-blue-400 px-2.5 py-2 font-semibold">
+                Perbandingan
+              </th>
+              <th className="border border-blue-400 px-2.5 py-2 font-semibold">
+                Validasi
+              </th>
             </tr>
           </thead>
 
@@ -196,19 +226,44 @@ function BenchmarkTable({ scenario, results }) {
               const quick = getResult(size, 'Quick Sort');
 
               return (
-                <tr key={size}>
-                  <td><strong>{size.toLocaleString('id-ID')}</strong></td>
-                  <td>{selection?.averageTime?.toFixed(4) ?? '-'}</td>
-                  <td>{selection?.comparisons?.toLocaleString('id-ID') ?? '-'}</td>
-                  <td>
-                    <span className={selection?.validation === 'VALID' ? 'pill-badge pill-green' : 'pill-badge pill-red'}>
+                <tr
+                  key={size}
+                  className="transition-colors odd:bg-white even:bg-slate-50/70 hover:bg-blue-50/70"
+                >
+                  <td className="border border-slate-200 px-3 py-2.5 font-bold text-slate-900">
+                    {size.toLocaleString('id-ID')}
+                  </td>
+                  <td className="border border-slate-200 px-3 py-2.5 text-slate-700">
+                    {selection?.averageTime?.toFixed(4) ?? '-'}
+                  </td>
+                  <td className="border border-slate-200 px-3 py-2.5 text-slate-700">
+                    {selection?.comparisons?.toLocaleString('id-ID') ?? '-'}
+                  </td>
+                  <td className="border border-slate-200 px-3 py-2.5">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                        selection?.validation === 'VALID'
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : 'bg-red-100 text-red-700'
+                      }`}
+                    >
                       {selection?.validation ?? '-'}
                     </span>
                   </td>
-                  <td>{quick?.averageTime?.toFixed(4) ?? '-'}</td>
-                  <td>{quick?.comparisons?.toLocaleString('id-ID') ?? '-'}</td>
-                  <td>
-                    <span className={quick?.validation === 'VALID' ? 'pill-badge pill-green' : 'pill-badge pill-red'}>
+                  <td className="border border-slate-200 px-3 py-2.5 text-slate-700">
+                    {quick?.averageTime?.toFixed(4) ?? '-'}
+                  </td>
+                  <td className="border border-slate-200 px-3 py-2.5 text-slate-700">
+                    {quick?.comparisons?.toLocaleString('id-ID') ?? '-'}
+                  </td>
+                  <td className="border border-slate-200 px-3 py-2.5">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                        quick?.validation === 'VALID'
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : 'bg-red-100 text-red-700'
+                      }`}
+                    >
                       {quick?.validation ?? '-'}
                     </span>
                   </td>
@@ -245,12 +300,19 @@ export default function PerformanceCharts() {
 
   if (loading) {
     return (
-      <section className="section-card loading-card">
-        <div className="loading-top">
-          <div className="spinner" aria-hidden="true" />
-          <div className="loading-text">
-            <h2>Memuat data benchmark...</h2>
-            <p>Menyiapkan grafik dan tabel perbandingan algoritma.</p>
+      <section className="rounded-2xl border border-slate-200/80 bg-white px-6 py-8 shadow-sm">
+        <div className="flex items-center gap-4">
+          <div
+            className="h-10 w-10 shrink-0 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600"
+            aria-hidden="true"
+          />
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">
+              Memuat data benchmark...
+            </h2>
+            <p className="mt-0.5 text-sm text-slate-600">
+              Menyiapkan grafik dan tabel perbandingan algoritma.
+            </p>
           </div>
         </div>
       </section>
@@ -259,44 +321,49 @@ export default function PerformanceCharts() {
 
   if (error) {
     return (
-      <div className="error-card">
-        <h3>Gagal memuat hasil benchmark</h3>
-        <p>{error}</p>
+      <div className="rounded-xl border border-red-200 bg-red-50 px-6 py-5 text-red-700">
+        <h3 className="text-base font-bold">Gagal memuat hasil benchmark</h3>
+        <p className="mt-1 text-sm">{error}</p>
       </div>
     );
   }
 
   if (results.length === 0) {
     return (
-      <section className="section-card">
+      <section className="rounded-2xl border border-slate-200/80 bg-white p-6 text-sm text-slate-600 shadow-sm">
         <p>Data benchmark tidak ditemukan.</p>
       </section>
     );
   }
 
   return (
-    <div className="performance-charts">
-      <div className="charts-grid">
-        {scenarios.map((scenario) => (
+    <div className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {scenarios.map((scenario, index) => (
           <ScenarioChart
             key={scenario.key}
             scenario={scenario}
             results={results}
+            fullWidth={index === scenarios.length - 1}
           />
         ))}
       </div>
 
-      <section className="benchmark-results-section">
-        <div className="section-card">
-          <div className="section-header" style={{ marginBottom: 0 }}>
+      <section className="flex flex-col gap-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <h2>Rangkuman Hasil Benchmark</h2>
-              <p>
+              <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
+                Rangkuman Hasil Benchmark
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
                 Tabel berikut menampilkan waktu eksekusi rata-rata, jumlah
                 perbandingan, dan status validasi kedua algoritma.
               </p>
             </div>
-            <span className="pill-badge pill-green">Semua Valid</span>
+            <span className="inline-flex items-center whitespace-nowrap rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
+              Semua Valid
+            </span>
           </div>
         </div>
 

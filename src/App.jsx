@@ -4,7 +4,6 @@ import { sortBooks } from './services/sortingStrategy';
 import AlgorithmSelector from './components/AlgorithmSelector';
 import BookTable from './components/BookTable';
 import PerformanceCharts from './components/PerformanceCharts';
-import './App.css';
 
 function formatMegabytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
@@ -121,11 +120,23 @@ function App() {
     algorithm === 'selection' ? 'Iteratif · O(n²)' : 'Rekursif · 3-Way';
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <div className="brand-group">
-          <div className="brand-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <div className="mx-auto w-full max-w-[1240px] px-3 pb-12 pt-4 sm:px-5 sm:pb-14 sm:pt-7">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:px-6 sm:py-5">
+        <div className="flex items-center gap-4">
+          <div
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 text-white shadow-lg shadow-blue-600/25"
+            aria-hidden="true"
+          >
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
               <path d="M8 7h8" />
@@ -133,51 +144,82 @@ function App() {
             </svg>
           </div>
           <div>
-            <span className="brand-eyebrow">Digital Library · SE-49-04</span>
-            <h1>Digital Library Book Sorting</h1>
-            <p className="app-subtitle">
+            <span className="mb-0.5 inline-block text-xs font-bold uppercase tracking-wider text-blue-600">
+              Digital Library · SE-49-04
+            </span>
+            <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Digital Library Book Sorting
+            </h1>
+            <p className="mt-0.5 text-sm text-slate-600">
               Pengurutan buku berdasarkan kategori dengan perbandingan Selection Sort &amp; Quick Sort.
             </p>
           </div>
         </div>
 
-        <nav className="main-navigation" aria-label="Navigasi Utama">
+        <nav
+          className="flex w-full gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1.5 sm:w-auto"
+          aria-label="Navigasi Utama"
+        >
           <button
             type="button"
-            className={page === 'library' ? 'active' : ''}
             onClick={() => setPage('library')}
+            className={`flex-1 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-blue-500/25 sm:flex-none ${
+              page === 'library'
+                ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/25'
+                : 'text-slate-600 hover:bg-white/70 hover:text-blue-600'
+            }`}
           >
             Digital Library
           </button>
           <button
             type="button"
-            className={page === 'performance' ? 'active' : ''}
             onClick={() => setPage('performance')}
+            className={`flex-1 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-blue-500/25 sm:flex-none ${
+              page === 'performance'
+                ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/25'
+                : 'text-slate-600 hover:bg-white/70 hover:text-blue-600'
+            }`}
           >
             Performa Benchmark
           </button>
         </nav>
       </header>
 
-      <main className="app-content">
+      <main className="flex flex-col gap-5">
         {page === 'library' && (
           <>
             {loading && (
-              <section className="section-card loading-card" aria-live="polite">
-                <div className="loading-top">
-                  <div className="spinner" aria-hidden="true" />
-                  <div className="loading-text">
-                    <h2>Memuat Dataset Buku</h2>
-                    <p>{loadingMessage}</p>
+              <section
+                className="flex flex-col gap-5 rounded-2xl border border-slate-200/80 bg-white px-6 py-9 shadow-sm"
+                aria-live="polite"
+              >
+                <div className="flex items-center gap-4">
+                  <div
+                    className="h-10 w-10 shrink-0 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h2 className="text-lg font-bold text-slate-900">
+                      Memuat Dataset Buku
+                    </h2>
+                    <p className="mt-1 text-sm text-slate-600">
+                      {loadingMessage}
+                    </p>
                   </div>
                 </div>
 
-                <div className="progress-track" role="progressbar" aria-valuenow={loadingState.percent ?? undefined} aria-valuemin={0} aria-valuemax={100}>
+                <div
+                  className="h-2.5 w-full overflow-hidden rounded-full bg-blue-100"
+                  role="progressbar"
+                  aria-valuenow={loadingState.percent ?? undefined}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
                   <div
                     className={
                       loadingState.percent === null
-                        ? 'progress-bar progress-bar-indeterminate'
-                        : 'progress-bar'
+                        ? 'h-full w-2/5 animate-indeterminate rounded-full bg-gradient-to-r from-blue-600 to-sky-500'
+                        : 'h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-500 transition-[width] duration-200'
                     }
                     style={
                       loadingState.percent === null
@@ -187,55 +229,75 @@ function App() {
                   />
                 </div>
 
-                <div className="skeleton-list" aria-hidden="true">
-                  <div className="skeleton-row" />
-                  <div className="skeleton-row" />
-                  <div className="skeleton-row" />
-                  <div className="skeleton-row" />
+                <div className="mt-1 flex flex-col gap-2.5" aria-hidden="true">
+                  <div className="h-4 w-full animate-shimmer rounded-lg bg-[linear-gradient(90deg,#eff4fb_25%,#e2ebf7_50%,#eff4fb_75%)] bg-[length:200%_100%]" />
+                  <div className="h-4 w-11/12 animate-shimmer rounded-lg bg-[linear-gradient(90deg,#eff4fb_25%,#e2ebf7_50%,#eff4fb_75%)] bg-[length:200%_100%]" />
+                  <div className="h-4 w-5/6 animate-shimmer rounded-lg bg-[linear-gradient(90deg,#eff4fb_25%,#e2ebf7_50%,#eff4fb_75%)] bg-[length:200%_100%]" />
+                  <div className="h-4 w-[96%] animate-shimmer rounded-lg bg-[linear-gradient(90deg,#eff4fb_25%,#e2ebf7_50%,#eff4fb_75%)] bg-[length:200%_100%]" />
                 </div>
               </section>
             )}
 
             {!loading && error && (
-              <section className="error-card" role="alert">
-                <h3>Terjadi kesalahan</h3>
-                <p>{error}</p>
+              <section
+                className="rounded-xl border border-red-200 bg-red-50 px-6 py-5 text-red-700"
+                role="alert"
+              >
+                <h3 className="text-base font-bold">Terjadi kesalahan</h3>
+                <p className="mt-1 text-sm">{error}</p>
               </section>
             )}
 
             {!loading && !error && (
               <>
-                <section className="stats-grid" aria-label="Ringkasan Dataset">
-                  <div className="stat-card">
-                    <span className="stat-label">Total Dataset</span>
-                    <strong className="stat-value">
+                <section
+                  className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+                  aria-label="Ringkasan Dataset"
+                >
+                  <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Total Dataset
+                    </span>
+                    <strong className="text-2xl font-extrabold tracking-tight text-slate-900">
                       {books.length.toLocaleString('id-ID')}
                     </strong>
-                    <span className="stat-meta">Buku dari Books Dataset</span>
+                    <span className="text-xs text-slate-600">
+                      Buku dari Books Dataset
+                    </span>
                   </div>
 
-                  <div className="stat-card">
-                    <span className="stat-label">Ukuran Input</span>
-                    <strong className="stat-value">
+                  <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Ukuran Input
+                    </span>
+                    <strong className="text-2xl font-extrabold tracking-tight text-slate-900">
                       {sizeError ? '-' : Number(inputSize).toLocaleString('id-ID')}
                     </strong>
-                    <span className="stat-meta">Buku dipilih untuk diurutkan</span>
+                    <span className="text-xs text-slate-600">
+                      Buku dipilih untuk diurutkan
+                    </span>
                   </div>
 
-                  <div className="stat-card">
-                    <span className="stat-label">Algoritma Aktif</span>
-                    <strong className="stat-value stat-value-accent">
+                  <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Algoritma Aktif
+                    </span>
+                    <strong className="text-2xl font-extrabold tracking-tight text-blue-600">
                       {activeAlgorithmLabel}
                     </strong>
-                    <span className="stat-meta">{activeAlgorithmMode}</span>
+                    <span className="text-xs text-slate-600">
+                      {activeAlgorithmMode}
+                    </span>
                   </div>
 
-                  <div className="stat-card stat-card-highlight">
-                    <span className="stat-label">Waktu Eksekusi Terakhir</span>
-                    <strong className="stat-value">
+                  <div className="flex flex-col gap-1.5 rounded-xl border border-blue-200 bg-gradient-to-b from-white to-blue-50/70 px-5 py-4 shadow-sm">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Waktu Eksekusi Terakhir
+                    </span>
+                    <strong className="text-2xl font-extrabold tracking-tight text-slate-900">
                       {sortResult ? `${sortResult.executionTime.toFixed(4)} ms` : 'Belum diuji'}
                     </strong>
-                    <span className="stat-meta">
+                    <span className="text-xs text-slate-600">
                       {sortResult
                         ? `${sortResult.comparisons.toLocaleString('id-ID')} perbandingan`
                         : 'Klik Urutkan Buku untuk mulai'}
@@ -257,33 +319,56 @@ function App() {
                 />
 
                 {sortResult && (
-                  <section className="section-card result-card" aria-live="polite">
-                    <div className="section-header">
+                  <section
+                    className="rounded-2xl border border-sky-200 bg-gradient-to-br from-white to-sky-50/80 p-4 shadow-sm sm:p-6"
+                    aria-live="polite"
+                  >
+                    <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <h2>Hasil Pengurutan Terakhir</h2>
-                        <p>
+                        <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
+                          Hasil Pengurutan Terakhir
+                        </h2>
+                        <p className="mt-1 text-sm text-slate-600">
                           Pengurutan kategori secara ascending (A–Z) selesai tanpa memutasi dataset asli.
                         </p>
                       </div>
-                      <span className="pill-badge pill-green">Selesai</span>
+                      <span className="inline-flex items-center whitespace-nowrap rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
+                        Selesai
+                      </span>
                     </div>
 
-                    <div className="result-grid">
-                      <div className="result-item">
-                        <span>Algoritma</span>
-                        <strong className="text-primary">{sortResult.algorithm}</strong>
+                    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+                      <div className="rounded-xl border border-blue-100 bg-white px-4 py-3.5">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                          Algoritma
+                        </span>
+                        <strong className="text-lg font-extrabold text-blue-600">
+                          {sortResult.algorithm}
+                        </strong>
                       </div>
-                      <div className="result-item">
-                        <span>Data Diurutkan</span>
-                        <strong>{sortResult.inputSize.toLocaleString('id-ID')} buku</strong>
+                      <div className="rounded-xl border border-blue-100 bg-white px-4 py-3.5">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                          Data Diurutkan
+                        </span>
+                        <strong className="text-lg font-extrabold text-slate-900">
+                          {sortResult.inputSize.toLocaleString('id-ID')} buku
+                        </strong>
                       </div>
-                      <div className="result-item">
-                        <span>Waktu Eksekusi</span>
-                        <strong>{sortResult.executionTime.toFixed(4)} ms</strong>
+                      <div className="rounded-xl border border-blue-100 bg-white px-4 py-3.5">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                          Waktu Eksekusi
+                        </span>
+                        <strong className="text-lg font-extrabold text-slate-900">
+                          {sortResult.executionTime.toFixed(4)} ms
+                        </strong>
                       </div>
-                      <div className="result-item">
-                        <span>Jumlah Perbandingan</span>
-                        <strong>{sortResult.comparisons.toLocaleString('id-ID')}</strong>
+                      <div className="rounded-xl border border-blue-100 bg-white px-4 py-3.5">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                          Jumlah Perbandingan
+                        </span>
+                        <strong className="text-lg font-extrabold text-slate-900">
+                          {sortResult.comparisons.toLocaleString('id-ID')}
+                        </strong>
                       </div>
                     </div>
                   </section>
@@ -304,30 +389,46 @@ function App() {
 
         {page === 'performance' && (
           <>
-            <section className="section-card">
-              <div className="section-header">
+            <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6">
+              <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h2>Performa &amp; Benchmark Algoritma</h2>
-                  <p>
+                  <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
+                    Performa &amp; Benchmark Algoritma
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-600">
                     Visualisasi hasil pengujian empiris Selection Sort dan Quick Sort
                     pada ukuran input 100 hingga 1.000 buku dari dataset asli.
                   </p>
                 </div>
-                <span className="pill-badge pill-blue">6 Ukuran Input</span>
+                <span className="inline-flex items-center whitespace-nowrap rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700">
+                  6 Ukuran Input
+                </span>
               </div>
 
-              <div className="performance-intro">
-                <div className="intro-highlight">
-                  <strong>Best Case</strong>
-                  <p>Seluruh buku berasal dari kategori yang sama untuk menguji efisiensi partisi 3-way.</p>
+              <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-3">
+                <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3.5">
+                  <strong className="mb-1 block text-sm font-bold text-slate-900">
+                    Best Case
+                  </strong>
+                  <p className="text-xs leading-relaxed text-slate-600">
+                    Seluruh buku berasal dari kategori yang sama untuk menguji efisiensi partisi 3-way.
+                  </p>
                 </div>
-                <div className="intro-highlight">
-                  <strong>Average Case</strong>
-                  <p>Urutan buku diacak dan dirata-ratakan dari 10 sampel berbeda.</p>
+                <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3.5">
+                  <strong className="mb-1 block text-sm font-bold text-slate-900">
+                    Average Case
+                  </strong>
+                  <p className="text-xs leading-relaxed text-slate-600">
+                    Urutan buku diacak dan dirata-ratakan dari 10 sampel berbeda.
+                  </p>
                 </div>
-                <div className="intro-highlight">
-                  <strong>Worst Case (Z-A)</strong>
-                  <p>Data terurut terbalik untuk memicu pemilihan pivot terburuk pada Quick Sort.</p>
+                <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3.5">
+                  <strong className="mb-1 block text-sm font-bold text-slate-900">
+                    Worst Case (Z-A)
+                  </strong>
+                  <p className="text-xs leading-relaxed text-slate-600">
+                    Data terurut terbalik untuk memicu pemilihan pivot terburuk pada Quick Sort.
+                  </p>
                 </div>
               </div>
             </section>
@@ -337,8 +438,10 @@ function App() {
         )}
       </main>
 
-      <footer className="app-footer">
-        <p>Digital Library Book Sorting · Perbandingan Selection Sort (Iteratif) &amp; Quick Sort (Rekursif)</p>
+      <footer className="mt-8 text-center text-xs text-slate-500 sm:text-sm">
+        <p>
+          Digital Library Book Sorting · Perbandingan Selection Sort (Iteratif) &amp; Quick Sort (Rekursif)
+        </p>
       </footer>
     </div>
   );
