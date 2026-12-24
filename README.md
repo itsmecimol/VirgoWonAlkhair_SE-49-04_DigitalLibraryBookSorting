@@ -17,7 +17,7 @@ Proyek ini disusun untuk memenuhi Tugas Besar mata kuliah **Analisis Kompleksita
 ## Anggota Kelompok
 
 | Nama Lengkap | NIM | Peran |
-| :--- | :---: | :---: | :--- |
+| :--- | :---: | :---: |
 | **Virgo Won Al-Khair** | `103022500035` | Ketua Kelompok |
 | **Fadhlurrohman Adhwaa Nugroho** | `103022500123` | Anggota |
 
