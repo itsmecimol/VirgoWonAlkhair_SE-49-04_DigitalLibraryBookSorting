@@ -1,0 +1,37 @@
+inputSize,scenario,algorithm,averageTime,comparisons,validation
+100,Best Case,Selection Sort,42.4436,4950.00,VALID
+100,Best Case,Quick Sort,0.7465,100.00,VALID
+100,Average Case,Selection Sort,38.3802,4950.00,VALID
+100,Average Case,Quick Sort,3.9821,506.20,VALID
+100,Worst Case (Z-A),Selection Sort,33.9304,4950.00,VALID
+100,Worst Case (Z-A),Quick Sort,18.8493,2539.00,VALID
+200,Best Case,Selection Sort,142.8437,19900.00,VALID
+200,Best Case,Quick Sort,1.2653,200.00,VALID
+200,Average Case,Selection Sort,154.9977,19900.00,VALID
+200,Average Case,Quick Sort,8.8377,1207.00,VALID
+200,Worst Case (Z-A),Selection Sort,137.6170,19900.00,VALID
+200,Worst Case (Z-A),Quick Sort,62.9203,8943.00,VALID
+300,Best Case,Selection Sort,327.4306,44850.00,VALID
+300,Best Case,Quick Sort,2.1243,300.00,VALID
+300,Average Case,Selection Sort,327.9090,44850.00,VALID
+300,Average Case,Quick Sort,15.4208,1817.50,VALID
+300,Worst Case (Z-A),Selection Sort,312.9399,44850.00,VALID
+300,Worst Case (Z-A),Quick Sort,159.6941,18896.00,VALID
+500,Best Case,Selection Sort,812.8340,124750.00,VALID
+500,Best Case,Quick Sort,3.5939,500.00,VALID
+500,Average Case,Selection Sort,897.2602,124750.00,VALID
+500,Average Case,Quick Sort,25.5151,3328.30,VALID
+500,Worst Case (Z-A),Selection Sort,951.2069,124750.00,VALID
+500,Worst Case (Z-A),Quick Sort,360.6291,46506.00,VALID
+700,Best Case,Selection Sort,1726.2036,244650.00,VALID
+700,Best Case,Quick Sort,4.9857,700.00,VALID
+700,Average Case,Selection Sort,1729.1862,244650.00,VALID
+700,Average Case,Quick Sort,31.3868,4736.20,VALID
+700,Worst Case (Z-A),Selection Sort,1743.2553,244650.00,VALID
+700,Worst Case (Z-A),Quick Sort,555.9899,80590.00,VALID
+1000,Best Case,Selection Sort,3491.8673,499500.00,VALID
+1000,Best Case,Quick Sort,6.9996,1000.00,VALID
+1000,Average Case,Selection Sort,3471.5170,499500.00,VALID
+1000,Average Case,Quick Sort,53.5299,7362.20,VALID
+1000,Worst Case (Z-A),Selection Sort,3437.7388,499500.00,VALID
+1000,Worst Case (Z-A),Quick Sort,1165.0134,156730.00,VALID

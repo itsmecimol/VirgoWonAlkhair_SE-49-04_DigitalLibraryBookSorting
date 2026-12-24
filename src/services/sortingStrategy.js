@@ -6,7 +6,6 @@ export const sortingStrategies = {
     name: 'Selection Sort',
     execute: selectionSort,
   },
-
   quick: {
     name: 'Quick Sort',
     execute: quickSort,
@@ -21,9 +20,7 @@ export function sortBooks(books, algorithm) {
   }
 
   const startTime = performance.now();
-
   const result = strategy.execute(books);
-
   const endTime = performance.now();
 
   return {

@@ -2,7 +2,7 @@
  * Quick Sort
  * Mengurutkan buku berdasarkan kategori secara ascending (A-Z).
  *
- * Menggunakan Lomuto Partition dengan pivot elemen terakhir.
+ * Menggunakan 3-Way Partitioning dengan pivot elemen terakhir.
  *
  * @param {Array} books - Array objek buku.
  * @returns {Object} Array buku yang sudah diurutkan dan jumlah perbandingan.
@@ -11,37 +11,51 @@ export function quickSort(books) {
   const result = [...books];
   let comparisons = 0;
 
-  function partition(low, high) {
-    const pivot = String(result[high].Category ?? '');
-    let i = low - 1;
+  function compareCategories(a, b) {
+    comparisons++;
 
-    for (let j = low; j < high; j++) {
-      comparisons++;
+    const categoryA = String(a.Category ?? '');
+    const categoryB = String(b.Category ?? '');
 
-      const currentCategory = String(result[j].Category ?? '');
-
-      if (
-        currentCategory.localeCompare(pivot, 'en', {
-          sensitivity: 'base',
-        }) <= 0
-      ) {
-        i++;
-        [result[i], result[j]] = [result[j], result[i]];
-      }
-    }
-
-    [result[i + 1], result[high]] = [result[high], result[i + 1]];
-
-    return i + 1;
+    return categoryA.localeCompare(categoryB, 'en', {
+      sensitivity: 'base',
+    });
   }
 
   function sort(low, high) {
-    if (low < high) {
-      const pivotIndex = partition(low, high);
+    if (low >= high) return;
 
-      sort(low, pivotIndex - 1);
-      sort(pivotIndex + 1, high);
+    const pivot = result[high];
+
+    let less = low;
+    let current = low;
+    let greater = high;
+
+    while (current <= greater) {
+      const comparison = compareCategories(result[current], pivot);
+
+      if (comparison < 0) {
+        [result[less], result[current]] = [
+          result[current],
+          result[less],
+        ];
+
+        less++;
+        current++;
+      } else if (comparison > 0) {
+        [result[current], result[greater]] = [
+          result[greater],
+          result[current],
+        ];
+
+        greater--;
+      } else {
+        current++;
+      }
     }
+
+    sort(low, less - 1);
+    sort(greater + 1, high);
   }
 
   sort(0, result.length - 1);
