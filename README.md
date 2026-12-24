@@ -18,8 +18,8 @@ Proyek ini disusun untuk memenuhi Tugas Besar mata kuliah **Analisis Kompleksita
 
 | Nama Lengkap | NIM | Peran | Tanggung Jawab Utama |
 | :--- | :---: | :---: | :--- |
-| **Virgo Won Al-Khair** | `103022500035` | Ketua Kelompok | Manajemen repositori, koordinasi proyek, integrasi & analisis |
-| **Fadhlurrohman Adhwaa Nugroho** | `103022500123` | Anggota | Pengembangan aplikasi, implementasi pengujian & dokumentasi |
+| **Virgo Won Al-Khair** | `103022500035` | Ketua Kelompok |
+| **Fadhlurrohman Adhwaa Nugroho** | `103022500123` | Anggota |
 
 ---
 
