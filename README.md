@@ -235,12 +235,14 @@ Setiap kali pengurutan selesai pada benchmark CLI, fungsi `validateSortedBooks(o
 
 ### Ringkasan Kelas Kompleksitas
 
-| Algoritma              | Paradigma                     |   Best Case   |    Average Case    |  Worst Case   | Kompleksitas Ruang                                                                                             |
-| :--------------------- | :---------------------------- | :-----------: | :----------------: | :-----------: | :------------------------------------------------------------------------------------------------------------- |
-| **Selection Sort**     | Iteratif                      | $\Theta(n^2)$ |   $\Theta(n^2)$    | $\Theta(n^2)$ | $O(1)$ algoritma; **$O(n)$** termasuk salinan array (`[...books]`)                                             |
-| **Quick Sort (3-Way)** | Rekursif (_Divide & Conquer_) | $\Theta(n)$\* | $\Theta(n \log n)$ |   $O(n^2)$    | $O(\log n)$ rata-rata / $O(n)$ terburuk (_stack_ rekursi), serta **$O(n)$** untuk salinan array (`[...books]`) |
+| Algoritma              | Paradigma                     |   Best Case   |    Average Case    |    Worst Case     | Kompleksitas Ruang                                                                                             |
+| :--------------------- | :---------------------------- | :-----------: | :----------------: | :---------------: | :------------------------------------------------------------------------------------------------------------- |
+| **Selection Sort**     | Iteratif                      | $\Theta(n^2)$ |   $\Theta(n^2)$    |   $\Theta(n^2)$   | $O(1)$ algoritma; **$O(n)$** termasuk salinan array (`[...books]`)                                             |
+| **Quick Sort (3-Way)** | Rekursif (_Divide & Conquer_) | $\Theta(n)$\* | $\Theta(n \log n)$ | $\Theta(n^2)$\*\* | $O(\log n)$ rata-rata / $O(n)$ terburuk (_stack_ rekursi), serta **$O(n)$** untuk salinan array (`[...books]`) |
 
 _\*Pada varian 3-Way Partitioning, input dengan seluruh elemen bernilai sama diselesaikan dalam satu lintasan partisi sehingga menghasilkan kompleksitas linear $\Theta(n)$._
+
+_\*\*Terjadi ketika pivot selalu menghasilkan pembagian kelompok data yang sangat tidak seimbang, dengan asumsi elemen memiliki nilai yang berbeda._
 
 ### Penurunan Matematis
 
